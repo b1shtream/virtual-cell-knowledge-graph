@@ -1,0 +1,705 @@
+{
+  "title": "Virtual cell knowledge graph",
+  "version": "1.0",
+  "scope": {
+    "species": "Homo sapiens",
+    "organismId": "NCBITaxon:9606",
+    "context": "Illustrative nucleated human cell. Some examples assume a cell that expresses the relevant machinery. Sources may describe conserved eukaryotic or mammalian biology.",
+    "coverage": "Curated examples of class-level relationships. Entries are reference assertions, with no cell-line-specific measurements, coverage guarantee or inferred interaction strengths.",
+    "evidenceLevel": "Textbook support for illustrative assertions. Edge context identifies conditional, class-level or pathway-scale assertions."
+  },
+  "shortestPath": "Unweighted, traverses edges in either direction, and returns one minimum-hop path in this dataset. Individual arrows preserve asserted direction. Paths measure graph topology alone.",
+  "sources": [
+    {
+      "id": "cell",
+      "title": "OpenStax Biology 2e · Eukaryotic cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    },
+    {
+      "id": "traffic",
+      "title": "OpenStax Biology 2e · The endomembrane system and proteins",
+      "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+    },
+    {
+      "id": "skeleton",
+      "title": "OpenStax Biology 2e · The cytoskeleton",
+      "url": "https://openstax.org/books/biology-2e/pages/4-5-the-cytoskeleton"
+    },
+    {
+      "id": "glycolysis",
+      "title": "OpenStax Biology 2e · Glycolysis",
+      "url": "https://openstax.org/books/biology-2e/pages/7-2-glycolysis"
+    },
+    {
+      "id": "respiration",
+      "title": "OpenStax Biology 2e · Oxidative phosphorylation",
+      "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+    },
+    {
+      "id": "signaling",
+      "title": "OpenStax Biology 2e · Signaling molecules and cellular receptors",
+      "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors"
+    },
+    {
+      "id": "transcription",
+      "title": "OpenStax Biology 2e · Eukaryotic transcription",
+      "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    },
+    {
+      "id": "rna",
+      "title": "OpenStax Biology 2e · RNA processing in eukaryotes",
+      "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+    },
+    {
+      "id": "translation",
+      "title": "OpenStax Biology 2e · Ribosomes and protein synthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+    }
+  ],
+  "predicates": {
+    "part_of": {
+      "label": "is part of",
+      "category": "Structure"
+    },
+    "located_in": {
+      "label": "is located in",
+      "category": "Location"
+    },
+    "located_on": {
+      "label": "is located on",
+      "category": "Location"
+    },
+    "occurs_in": {
+      "label": "occurs in",
+      "category": "Location"
+    },
+    "occurs_at": {
+      "label": "occurs at",
+      "category": "Location"
+    },
+    "template_for": {
+      "label": "serves as a template for",
+      "category": "Template"
+    },
+    "participant_in": {
+      "label": "participates in",
+      "category": "Participation"
+    },
+    "catalyst_for": {
+      "label": "catalyzes",
+      "category": "Catalysis"
+    },
+    "input_to": {
+      "label": "is an input to",
+      "category": "Input"
+    },
+    "has_product": {
+      "label": "produces",
+      "category": "Output"
+    },
+    "has_net_product": {
+      "label": "produces as a net output",
+      "category": "Output"
+    },
+    "has_origin": {
+      "label": "starts in",
+      "category": "Transport"
+    },
+    "has_destination": {
+      "label": "delivers to",
+      "category": "Transport"
+    },
+    "binds": {
+      "label": "binds",
+      "category": "Physical interaction",
+      "symmetric": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "nucleus",
+      "label": "Nucleus",
+      "type": "Organelle"
+    },
+    {
+      "id": "nucleolus",
+      "label": "Nucleolus",
+      "type": "Nuclear compartment"
+    },
+    {
+      "id": "cytosol",
+      "label": "Cytosol",
+      "type": "Compartment"
+    },
+    {
+      "id": "er",
+      "label": "Endoplasmic reticulum",
+      "type": "Organelle"
+    },
+    {
+      "id": "rough-er",
+      "label": "Rough ER",
+      "type": "Organelle region"
+    },
+    {
+      "id": "golgi",
+      "label": "Golgi apparatus",
+      "type": "Organelle"
+    },
+    {
+      "id": "vesicle",
+      "label": "Transport vesicle",
+      "type": "Membrane-bound carrier"
+    },
+    {
+      "id": "membrane",
+      "label": "Plasma membrane",
+      "type": "Membrane"
+    },
+    {
+      "id": "lysosome",
+      "label": "Lysosome",
+      "type": "Organelle"
+    },
+    {
+      "id": "mitochondrion",
+      "label": "Mitochondrion",
+      "type": "Organelle"
+    },
+    {
+      "id": "inner-membrane",
+      "label": "Inner mitochondrial membrane",
+      "type": "Membrane"
+    },
+    {
+      "id": "matrix",
+      "label": "Mitochondrial matrix",
+      "type": "Compartment"
+    },
+    {
+      "id": "microtubule",
+      "label": "Microtubule",
+      "type": "Cytoskeletal polymer"
+    },
+    {
+      "id": "tubulin",
+      "label": "Tubulin dimer",
+      "type": "Protein complex"
+    },
+    {
+      "id": "ribosome",
+      "label": "Ribosome",
+      "type": "Ribonucleoprotein complex"
+    },
+    {
+      "id": "rrna",
+      "label": "Ribosomal RNA",
+      "type": "RNA"
+    },
+    {
+      "id": "pol-ii",
+      "label": "RNA polymerase II",
+      "type": "Protein complex"
+    },
+    {
+      "id": "spliceosome",
+      "label": "Spliceosome",
+      "type": "Ribonucleoprotein complex"
+    },
+    {
+      "id": "pre-mrna",
+      "label": "Pre-mRNA",
+      "type": "RNA"
+    },
+    {
+      "id": "mrna",
+      "label": "Mature mRNA",
+      "type": "RNA"
+    },
+    {
+      "id": "protein-coding-gene",
+      "label": "Protein-coding gene",
+      "type": "DNA region"
+    },
+    {
+      "id": "protein",
+      "label": "Nascent polypeptide",
+      "type": "Polypeptide"
+    },
+    {
+      "id": "transcription",
+      "label": "Transcription of protein-coding genes",
+      "type": "Process"
+    },
+    {
+      "id": "splicing",
+      "label": "Splicing",
+      "type": "Process"
+    },
+    {
+      "id": "rna-maturation",
+      "label": "Nuclear mRNA maturation",
+      "type": "Process"
+    },
+    {
+      "id": "translation",
+      "label": "Cytosolic translation",
+      "type": "Process"
+    },
+    {
+      "id": "er-golgi",
+      "label": "ER-to-Golgi trafficking",
+      "type": "Process"
+    },
+    {
+      "id": "degradation",
+      "label": "Lysosomal degradation",
+      "type": "Process"
+    },
+    {
+      "id": "glycolysis",
+      "label": "Glycolysis",
+      "type": "Process"
+    },
+    {
+      "id": "oxidative",
+      "label": "Oxidative phosphorylation",
+      "type": "Process"
+    },
+    {
+      "id": "atp-reaction",
+      "label": "Mitochondrial ATP synthesis",
+      "type": "Reaction"
+    },
+    {
+      "id": "atp-synthase",
+      "label": "Mitochondrial ATP synthase",
+      "type": "Protein complex"
+    },
+    {
+      "id": "atp",
+      "label": "ATP",
+      "type": "Metabolite"
+    },
+    {
+      "id": "adp",
+      "label": "ADP",
+      "type": "Metabolite"
+    },
+    {
+      "id": "pi",
+      "label": "Inorganic phosphate",
+      "type": "Metabolite"
+    },
+    {
+      "id": "glucose",
+      "label": "Glucose",
+      "type": "Metabolite"
+    },
+    {
+      "id": "pyruvate",
+      "label": "Pyruvate",
+      "type": "Metabolite"
+    },
+    {
+      "id": "surface-receptor",
+      "label": "Cell-surface receptor",
+      "type": "Protein class"
+    },
+    {
+      "id": "ligand",
+      "label": "Extracellular signaling ligand",
+      "type": "Molecule class"
+    }
+  ],
+  "edges": [
+    {
+      "subject": "nucleolus",
+      "predicate": "located_in",
+      "object": "nucleus",
+      "context": "Non-membrane-bound region in the nucleus.",
+      "evidence": [
+        "cell"
+      ]
+    },
+    {
+      "subject": "rrna",
+      "predicate": "located_in",
+      "object": "nucleolus",
+      "context": "Most rRNA species are transcribed and processed in the nucleolus during ribosome biogenesis.",
+      "evidence": [
+        "cell"
+      ]
+    },
+    {
+      "subject": "rrna",
+      "predicate": "part_of",
+      "object": "ribosome",
+      "context": "Mature ribosomes contain rRNAs and ribosomal proteins.",
+      "evidence": [
+        "translation"
+      ]
+    },
+    {
+      "subject": "rough-er",
+      "predicate": "part_of",
+      "object": "er",
+      "context": "Rough ER is a ribosome-associated region of the endoplasmic reticulum.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "ribosome",
+      "predicate": "located_on",
+      "object": "rough-er",
+      "context": "A subset of cytosolic ribosomes is transiently associated with the cytosolic face of rough ER.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "ribosome",
+      "predicate": "located_in",
+      "object": "cytosol",
+      "context": "Free cytosolic ribosomes are found in the cytosol.",
+      "evidence": [
+        "cell"
+      ]
+    },
+    {
+      "subject": "tubulin",
+      "predicate": "part_of",
+      "object": "microtubule",
+      "context": "Microtubules are polymers of alpha/beta-tubulin dimers.",
+      "evidence": [
+        "skeleton"
+      ]
+    },
+    {
+      "subject": "microtubule",
+      "predicate": "located_in",
+      "object": "cytosol",
+      "context": "Interphase cytoskeletal microtubules extend through the cytosol.",
+      "evidence": [
+        "skeleton"
+      ]
+    },
+    {
+      "subject": "inner-membrane",
+      "predicate": "part_of",
+      "object": "mitochondrion",
+      "context": "Mitochondria have inner and outer membranes.",
+      "evidence": [
+        "cell"
+      ]
+    },
+    {
+      "subject": "matrix",
+      "predicate": "part_of",
+      "object": "mitochondrion",
+      "context": "The matrix is the space enclosed by the inner mitochondrial membrane.",
+      "evidence": [
+        "cell"
+      ]
+    },
+    {
+      "subject": "protein-coding-gene",
+      "predicate": "located_in",
+      "object": "nucleus",
+      "context": "This example refers to a gene encoded in the nuclear genome.",
+      "evidence": [
+        "transcription"
+      ]
+    },
+    {
+      "subject": "protein-coding-gene",
+      "predicate": "template_for",
+      "object": "transcription",
+      "context": "RNA polymerase II transcribes the template strand of a nuclear protein-coding gene.",
+      "evidence": [
+        "transcription"
+      ]
+    },
+    {
+      "subject": "pol-ii",
+      "predicate": "participant_in",
+      "object": "transcription",
+      "context": "RNA polymerase II synthesizes the RNA transcript.",
+      "evidence": [
+        "transcription"
+      ]
+    },
+    {
+      "subject": "transcription",
+      "predicate": "occurs_in",
+      "object": "nucleus",
+      "context": "Nuclear transcription in a nucleated eukaryotic cell.",
+      "evidence": [
+        "transcription"
+      ]
+    },
+    {
+      "subject": "transcription",
+      "predicate": "has_product",
+      "object": "pre-mrna",
+      "context": "Primary transcript of an intron-containing protein-coding gene.",
+      "evidence": [
+        "transcription"
+      ]
+    },
+    {
+      "subject": "pre-mrna",
+      "predicate": "input_to",
+      "object": "splicing",
+      "context": "Intron-containing pre-mRNA is the substrate.",
+      "evidence": [
+        "rna"
+      ]
+    },
+    {
+      "subject": "spliceosome",
+      "predicate": "catalyst_for",
+      "object": "splicing",
+      "context": "Spliceosomal components remove introns and join exons.",
+      "evidence": [
+        "rna"
+      ]
+    },
+    {
+      "subject": "splicing",
+      "predicate": "occurs_in",
+      "object": "nucleus",
+      "context": "Typical processing of nuclear pre-mRNA.",
+      "evidence": [
+        "rna"
+      ]
+    },
+    {
+      "subject": "splicing",
+      "predicate": "part_of",
+      "object": "rna-maturation",
+      "context": "For an intron-containing transcript, splicing is one component of processing alongside capping and 3′ end processing.",
+      "evidence": [
+        "rna"
+      ]
+    },
+    {
+      "subject": "rna-maturation",
+      "predicate": "has_product",
+      "object": "mrna",
+      "context": "Processing yields a mature transcript.",
+      "evidence": [
+        "rna"
+      ]
+    },
+    {
+      "subject": "mrna",
+      "predicate": "template_for",
+      "object": "translation",
+      "context": "A cytosolic ribosome reads the codons of the mature transcript.",
+      "evidence": [
+        "translation"
+      ]
+    },
+    {
+      "subject": "ribosome",
+      "predicate": "participant_in",
+      "object": "translation",
+      "context": "Cytosolic ribosomes read mRNA and synthesize a polypeptide.",
+      "evidence": [
+        "translation"
+      ]
+    },
+    {
+      "subject": "translation",
+      "predicate": "occurs_at",
+      "object": "rough-er",
+      "context": "For many secretory or membrane proteins, translation continues at an ER-associated ribosome.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "translation",
+      "predicate": "occurs_in",
+      "object": "cytosol",
+      "context": "Free and ER-bound cytosolic ribosomes translate on the cytosolic side.",
+      "evidence": [
+        "translation",
+        "traffic"
+      ]
+    },
+    {
+      "subject": "translation",
+      "predicate": "has_product",
+      "object": "protein",
+      "context": "Translation gives rise to a nascent polypeptide.",
+      "evidence": [
+        "translation"
+      ]
+    },
+    {
+      "subject": "er-golgi",
+      "predicate": "has_origin",
+      "object": "er",
+      "context": "The example covers anterograde movement of secretory cargo.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "er-golgi",
+      "predicate": "has_destination",
+      "object": "golgi",
+      "context": "ER-derived cargo reaches the Golgi for further processing or sorting.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "vesicle",
+      "predicate": "participant_in",
+      "object": "er-golgi",
+      "context": "Transport carriers convey cargo from the ER toward the Golgi.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "degradation",
+      "predicate": "occurs_in",
+      "object": "lysosome",
+      "context": "Lysosomal enzymes break down cellular material in the lysosomal lumen.",
+      "evidence": [
+        "traffic"
+      ]
+    },
+    {
+      "subject": "glycolysis",
+      "predicate": "occurs_in",
+      "object": "cytosol",
+      "context": "Glycolysis is a cytosolic process.",
+      "evidence": [
+        "glycolysis"
+      ]
+    },
+    {
+      "subject": "glucose",
+      "predicate": "input_to",
+      "object": "glycolysis",
+      "context": "Glucose is the starting substrate in this example.",
+      "evidence": [
+        "glycolysis"
+      ]
+    },
+    {
+      "subject": "glycolysis",
+      "predicate": "has_net_product",
+      "object": "pyruvate",
+      "context": "Pyruvate is produced at the end of glycolysis.",
+      "evidence": [
+        "glycolysis"
+      ]
+    },
+    {
+      "subject": "glycolysis",
+      "predicate": "has_net_product",
+      "object": "atp",
+      "context": "The net pathway yield includes ATP. ATP is also consumed in earlier steps.",
+      "evidence": [
+        "glycolysis"
+      ]
+    },
+    {
+      "subject": "oxidative",
+      "predicate": "occurs_at",
+      "object": "inner-membrane",
+      "context": "The electron transport chain and ATP synthase are associated with the inner mitochondrial membrane.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "atp-reaction",
+      "predicate": "part_of",
+      "object": "oxidative",
+      "context": "ATP synthesis driven by the proton gradient is a component of oxidative phosphorylation.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "atp-reaction",
+      "predicate": "occurs_at",
+      "object": "inner-membrane",
+      "context": "ATP is made on the matrix side of the membrane by the synthase.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "atp-synthase",
+      "predicate": "located_in",
+      "object": "inner-membrane",
+      "context": "The membrane-embedded part of the mitochondrial complex conducts protons.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "atp-synthase",
+      "predicate": "catalyst_for",
+      "object": "atp-reaction",
+      "context": "In the synthesis direction, proton flow through the complex powers ATP formation.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "adp",
+      "predicate": "input_to",
+      "object": "atp-reaction",
+      "context": "ADP and inorganic phosphate are substrates in the synthesis direction.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "pi",
+      "predicate": "input_to",
+      "object": "atp-reaction",
+      "context": "ADP and inorganic phosphate are substrates in the synthesis direction.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "atp-reaction",
+      "predicate": "has_product",
+      "object": "atp",
+      "context": "This is the ATP-synthesis direction of the enzyme reaction.",
+      "evidence": [
+        "respiration"
+      ]
+    },
+    {
+      "subject": "surface-receptor",
+      "predicate": "located_in",
+      "object": "membrane",
+      "context": "Cell-surface receptors are membrane-associated.",
+      "evidence": [
+        "signaling"
+      ]
+    },
+    {
+      "subject": "ligand",
+      "predicate": "binds",
+      "object": "surface-receptor",
+      "context": "A compatible ligand binds a cell-surface receptor. This is a class-level example without a named pair or measured affinity.",
+      "evidence": [
+        "signaling"
+      ]
+    }
+  ]
+}
